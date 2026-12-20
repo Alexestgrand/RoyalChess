@@ -15,6 +15,8 @@ export interface PlayerCardProps {
   readonly isActiveClock: boolean;
   readonly materialAdvantage: number;
   readonly align: "top" | "bottom";
+  /** Couleur jouée, affichée quand le classement n’est pas fourni. */
+  readonly sideLabel?: string;
   /** Les deux joueurs sont prêts côté serveur (`game_ready`) — le chrono client ne décompte que si vrai. */
   readonly gameReady: boolean;
   /** Statut partie (`waiting` | `active` | …) — le tick ne s’applique qu’en `active`. */
@@ -93,6 +95,7 @@ const PlayerCardImpl = function PlayerCardImpl({
   isActiveClock,
   materialAdvantage,
   align,
+  sideLabel,
   gameReady,
   gameStatus,
 }: PlayerCardProps): ReactElement {
@@ -103,8 +106,8 @@ const PlayerCardImpl = function PlayerCardImpl({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-xl border border-royal-surface-elevated bg-royal-surface p-3 shadow-inner",
-        align === "bottom" && "border-royal-gold/25",
+        "flex items-center gap-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--bg-elevated)] p-3 transition-[border-color,box-shadow] duration-200",
+        isActiveClock && "border-[color:var(--border-gold-bright)] shadow-[var(--shadow-gold)]",
       )}
     >
       <UserAvatar username={username} src={avatarUrl} className="h-11 w-11 shrink-0 border border-royal-surface-elevated" />
@@ -113,11 +116,11 @@ const PlayerCardImpl = function PlayerCardImpl({
           {flagEmoji ? <span className="text-lg leading-none">{flagEmoji}</span> : null}
           <p className="truncate font-medium text-royal-ivory">{username}</p>
         </div>
-        <p className="text-xs text-royal-muted">ELO {eloLabel}</p>
+        <p className="text-xs text-royal-muted">{eloLabel === "—" && sideLabel ? sideLabel : `ELO ${eloLabel}`}</p>
       </div>
       <div className="flex flex-col items-end gap-1">
-        <div className="flex items-center gap-1 font-mono text-lg tabular-nums">
-          <Clock className="size-4 text-royal-muted" aria-hidden />
+        <div className="flex items-center gap-1.5 font-mono text-xl tabular-nums">
+          <Clock className={cn("size-4", isActiveClock ? "text-[color:var(--gold)]" : "text-royal-muted")} aria-hidden />
           <span className={cn("min-w-[3.25rem] text-right", spanClass)}>{label}</span>
         </div>
         {materialAdvantage !== 0 ? (

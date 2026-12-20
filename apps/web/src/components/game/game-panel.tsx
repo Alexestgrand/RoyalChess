@@ -129,6 +129,7 @@ export function GamePanel({
     <div className="space-y-3">
       <PlayerCard
         align="top"
+        sideLabel="Noirs"
         username={gameState.blackPlayer.username}
         avatarUrl={gameState.blackPlayer.avatarUrl}
         clockMs={gameState.blackTimeRemaining}
@@ -139,6 +140,7 @@ export function GamePanel({
       />
       <PlayerCard
         align="bottom"
+        sideLabel="Blancs"
         username={gameState.whitePlayer.username}
         avatarUrl={gameState.whitePlayer.avatarUrl}
         clockMs={gameState.whiteTimeRemaining}
@@ -162,7 +164,7 @@ export function GamePanel({
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-4 rounded-xl border border-royal-surface-elevated bg-royal-surface p-4 shadow-lg">
+    <div className="flex h-full min-h-0 flex-col gap-4 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--bg-surface)] p-4 shadow-[var(--shadow-elevated)]">
       {infoBlock}
       {movesBlock}
       {chatBlock}

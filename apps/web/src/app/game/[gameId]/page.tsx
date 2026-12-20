@@ -31,9 +31,13 @@ export default async function GamePage({
 
   return (
     <div className="flex min-h-[calc(100dvh-6rem)] flex-col gap-4">
-      <div className="flex items-center justify-between gap-2">
-        <h1 className="font-display text-xl font-semibold text-royal-ivory md:text-2xl">Partie</h1>
-        <span className="truncate font-mono text-xs text-royal-muted">{gameId}</span>
+      <div className="flex items-baseline justify-between gap-4">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-royal-ivory md:text-3xl">
+          Partie <span className="text-[color:var(--gold-bright)]">en cours</span>
+        </h1>
+        <span className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-royal-muted sm:inline">
+          Coups validés par le serveur
+        </span>
       </div>
       <GameRoomClient gameId={gameId} initialSnapshot={initialSnapshot} inviteCode={inviteCode} />
     </div>

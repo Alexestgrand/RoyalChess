@@ -558,8 +558,8 @@ const ChessBoardView = memo(function ChessBoardViewImpl({
             Échec !
           </div>
         ) : null}
-        <div className="relative aspect-square w-full max-w-[min(100vw,calc(100vh-160px))] pl-5 pb-5">
-          <div className="absolute bottom-5 left-0 top-0 flex w-4 flex-col justify-around text-[10px] font-medium text-royal-muted">
+        <div className="relative aspect-square w-full max-w-[min(100vw,calc(100dvh-220px))] pl-5 pb-5">
+          <div className="absolute bottom-5 left-0 top-0 flex w-3 flex-col justify-around font-mono text-[10px] text-[color:var(--gold-muted)]">
             {ranks.map((rk) => (
               <span key={rk} className="text-right">
                 {rk}
@@ -572,7 +572,7 @@ const ChessBoardView = memo(function ChessBoardViewImpl({
               aria-label="Échiquier"
               aria-rowcount={8}
               aria-colcount={8}
-              className="grid h-full w-full grid-cols-8 grid-rows-8 overflow-hidden rounded-lg border-2 border-royal-surface-elevated shadow-xl"
+              className="grid h-full w-full grid-cols-8 grid-rows-8 overflow-hidden rounded-[4px] shadow-[0_0_0_6px_var(--bg-elevated),0_0_0_7px_var(--border-gold),0_40px_80px_-24px_rgba(0,0,0,0.85)]"
             >
               {ranks.map((rk) =>
                 files.map((fl) => {
@@ -621,7 +621,7 @@ const ChessBoardView = memo(function ChessBoardViewImpl({
               )}
             </div>
           </div>
-          <div className="absolute bottom-0 left-5 right-0 flex justify-between text-[10px] font-medium uppercase tracking-wider text-royal-muted">
+          <div className="absolute -bottom-0.5 left-5 right-0 flex justify-between font-mono text-[10px] text-[color:var(--gold-muted)]">
             {files.map((f) => (
               <span key={f} className="flex-1 text-center">
                 {f}

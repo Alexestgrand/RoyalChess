@@ -9,8 +9,10 @@ export default async function AnalysisPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-semibold text-royal-ivory">Analyse</h1>
-        <p className="mt-1 font-mono text-xs text-royal-muted">{gameId}</p>
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-royal-ivory">
+          Analyse <span className="text-[color:var(--gold-bright)]">Stockfish</span>
+        </h1>
+        <p className="mt-1 text-sm text-royal-muted">La partie rejouée coup par coup, avec l&apos;évaluation du moteur.</p>
       </div>
       <AnalysisPageClient gameId={gameId} />
     </div>

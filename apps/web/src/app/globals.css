@@ -56,9 +56,9 @@
     --royal-danger: #f87171;
 
     /* Shadcn HSL inchangées. `--royal-board-*` + thèmes `[data-board-theme]` inchangés ci-dessous. */
-    --royal-board-light: #f0d9b5;
-    --royal-board-dark: #b58863;
-    --royal-board-selected: rgba(246, 246, 105, 0.5);
+    --royal-board-light: #ede3cc;
+    --royal-board-dark: #a9865e;
+    --royal-board-selected: rgba(224, 188, 106, 0.55);
     --royal-board-legal: rgba(0, 0, 0, 0.2);
     --royal-analysis-accent: #c9a84c;
     --background: 222.2 84% 4.9%;
@@ -84,9 +84,9 @@
   }
 
   [data-board-theme="royal-classic"] {
-    --royal-board-light: #f0d9b5;
-    --royal-board-dark: #b58863;
-    --royal-board-selected: rgba(246, 246, 105, 0.45);
+    --royal-board-light: #ede3cc;
+    --royal-board-dark: #a9865e;
+    --royal-board-selected: rgba(224, 188, 106, 0.55);
     --royal-board-legal: rgba(0, 0, 0, 0.22);
   }
 

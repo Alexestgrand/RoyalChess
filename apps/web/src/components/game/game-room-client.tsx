@@ -235,7 +235,7 @@ export function GameRoomClient({
     <div className="relative flex min-h-[calc(100dvh-5rem)] flex-col gap-4">
       <PieceSvgPreload />
       <GameOverModal onNewGame={handleNewGame} onAnalyze={handleAnalyze} onRematch={handleRematch} />
-      <div className="md:grid md:min-h-0 md:grid-cols-[minmax(0,1fr)_320px] md:items-stretch md:gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="md:grid md:min-h-0 md:grid-cols-[minmax(0,1fr)_320px] md:items-start md:gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="relative flex min-h-0 flex-col items-center justify-center gap-3">
           {connecting || waiting ? (
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 rounded-xl bg-royal-bg/80 px-4 text-center backdrop-blur-sm">
